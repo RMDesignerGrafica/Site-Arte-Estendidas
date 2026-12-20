@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RM Artes Estendidas</title>
+  <link rel="icon" href="/Icone.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsivo.css">
+</head>
+<body>
+  <nav>
+    <a class="logo" href="#">
+      <span class="rm">RM</span>
+      <span class="nome"><span class="artes">Artes</span><span class="estendidas">Estendidas</span></span>
+    </a>
+    <div class="icones">
+      <button onclick="abrirPainel('favoritos')" aria-label="Favoritos">♥ <span id="totalFav">0</span></button>
+      <button onclick="abrirPainel('carrinho')" aria-label="Carrinho">🛒 <span id="totalCar">0</span></button>
+      <button onclick="abrirPainel('menu')" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <section class="slider">
+    <div class="janela">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <div class="legenda"><h2>Artes estendidas</h2><p>A arte da sua carta favorita ampliada, do jeito que merece ser vista.</p></div>
+        </div>
+        <div class="slide">
+          <div class="legenda"><h2>Para o seu fichário</h2><p>Imagens pensadas para você montar e organizar a sua coleção.</p></div>
+        </div>
+        <div class="slide">
+          <div class="legenda"><h2>Coleções especiais</h2><p>30 Anos, Reinado Delta, Mega Evolução e muito mais.</p></div>
+        </div>
+      </div>
+      <button class="seta esq" onclick="mostrarSlide(slideAtual - 1)" aria-label="Anterior">‹</button>
+      <button class="seta dir" onclick="mostrarSlide(slideAtual + 1)" aria-label="Próximo">›</button>
+      <div class="pontos">
+        <button onclick="mostrarSlide(0)" aria-label="Slide 1"></button>
+        <button onclick="mostrarSlide(1)" aria-label="Slide 2"></button>
+        <button onclick="mostrarSlide(2)" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="filtros" id="filtros"></div>
+
+  <main id="grade">
+    <div class="carta" data-id="1" data-grupo="30anos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas 30 Anos/mew_ex.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario 30 Anos/Mew.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>MEW EX - 152/125</h3>
+      <p class="colecao">Coleção 30 Anos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="1" data-grupo="30anos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas 30 Anos/Sylveon Ex.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario 30 Anos/Sylveon.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Sylveon EX - 152/125</h3>
+      <p class="colecao">Coleção 30 Anos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="1" data-grupo="30anos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas 30 Anos/Gengar Ex.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario 30 Anos/Gengar.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Gengar EX - 152/125</h3>
+      <p class="colecao">Coleção 30 Anos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+     <div class="carta" data-id="1" data-grupo="30anos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas 30 Anos/lapras.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario 30 Anos/Lapras.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Lapras - 131/128</h3>
+      <p class="colecao">Coleção 30 Anos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="1" data-grupo="30anos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas 30 Anos/morpeko.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario 30 Anos/Lapras.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Morpeko - 135/128</h3>
+      <p class="colecao">Coleção 30 Anos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="1" data-grupo="30anos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas 30 Anos/hisuian_zorua.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario 30 Anos/Zorua.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Zorua de Hisui - 145/128</h3>
+      <p class="colecao">Coleção 30 Anos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="3" data-grupo="heroisexcelsos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Herois/Clefairy Ex da Lilian.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Herois/Clefairy ex.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Clefairy Ex da Lílian - 280/217</h3>
+      <p class="colecao">Heróis Excelsos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="3" data-grupo="heroisexcelsos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Herois/Zoroark Ex do N.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Herois/Zoroark do N.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Zoroark Ex do N - 286/217</h3>
+      <p class="colecao">Heróis Excelsos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="3" data-grupo="heroisexcelsos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Herois/Mega Dragonite Ex.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Herois/Mega Dragonite.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Mega Dragonite Ex - 290/217</h3>
+      <p class="colecao">Heróis Excelsos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="3" data-grupo="heroisexcelsos">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Herois/Pikachu Ex.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Herois/Pikachu ex.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Pikachu Ex - 276/217</h3>
+      <p class="colecao">Heróis Excelsos</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="5" data-grupo="Equilíbrio perfeito">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Equilibrio/Clefairy.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Equilibrio/Clefairy.png" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Clefairy - 094/088</h3>
+      <p class="colecao">Equilíbrio perfeito</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="5" data-grupo="Equilíbrio perfeito">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Equilibrio/Espurr.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Equilibrio/Espurr.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Espurr - 095/088</h3>
+      <p class="colecao">Equilíbrio perfeito</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="2" data-grupo="reinadodelta">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Reinado Delta/growlithe.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Reinado/Growlithe.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Growlithe - 106/103</h3>
+      <p class="colecao">Reinado Delta</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="2" data-grupo="reinadodelta">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Reinado Delta/Zorua.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Reinado/Zorua.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Zorua - 112/103</h3>
+      <p class="colecao">Reinado Delta</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+
+    <div class="carta" data-id="2" data-grupo="reinadodelta">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Reinado Delta/Sprigatito.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Reinado/Sprigatito.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Sprigatito - 105/103</h3>
+      <p class="colecao">Reinado Delta</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+
+    <div class="carta" data-id="2" data-grupo="reinadodelta">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Reinado Delta/Eevee.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Reinado/Eevee.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Eevee - 114/103</h3>
+      <p class="colecao">Reinado Delta</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+
+    <div class="carta" data-id="2" data-grupo="reinadodelta">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Reinado Delta/Altaria.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Reinado/Altaria.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Altaria - 116/103</h3>
+      <p class="colecao">Reinado Delta</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+
+    <div class="carta" data-id="2" data-grupo="reinadodelta">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Reinado Delta/Mega Rayquaza.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Reinado/Mega Rayquaza.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Mega Rayquaza Ex - 128/103</h3>
+      <p class="colecao">Reinado Delta</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+
+    
+    <div class="carta" data-id="4" data-grupo="caosascendente">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Caos/Cincinno Ex.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Caos/Cincinno Ex.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Cincinno Ex- 119/086</h3>
+      <p class="colecao">Caos Ascendente</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="4" data-grupo="caosascendente">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="./Midia/Cartas Caos/Ampharos.png" alt="Carta">
+        <img class="extra" src="./Midia/Fichario Caos/Ampharos.jpeg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>Ampharos - 090/086</h3>
+      <p class="colecao">Caos Ascendente</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+    <p class="vazio" id="vazio" hidden>Nenhuma arte neste grupo ainda.</p>
+  </main>
+
+  <section class="fichario">
+    <h2>Decore seu fichário - Michi’s e Proxys</h2>
+    <div class="fichario-grade" id="fichario"></div>
+  </section>
+
+  <section class="clientes" id="clientes" aria-labelledby="tituloClientes">
+    <h2 id="tituloClientes">Clientes</h2>
+    <div class="clientes-grade">
+      <button class="cliente-imagem" type="button" onclick="abrirImagemCliente(this)" aria-label="Ampliar foto do cliente 1">
+        <img src="./Midia/Clientes/Clientes%20(1).jpeg" alt="Arte de cliente 1" loading="lazy">
+      </button>
+      <button class="cliente-imagem" type="button" onclick="abrirImagemCliente(this)" aria-label="Ampliar foto do cliente 2">
+        <img src="./Midia/Clientes/Clientes%20(2).jpeg" alt="Arte de cliente 2" loading="lazy">
+      </button>
+      <button class="cliente-imagem" type="button" onclick="abrirImagemCliente(this)" aria-label="Ampliar foto do cliente 3">
+        <img src="./Midia/Clientes/Clientes%20(3).jpeg" alt="Arte de cliente 3" loading="lazy">
+      </button>
+      <button class="cliente-imagem" type="button" onclick="abrirImagemCliente(this)" aria-label="Ampliar foto do cliente 4">
+        <img src="./Midia/Clientes/Clientes%20(4).jpeg" alt="Arte de cliente 4" loading="lazy">
+      </button>
+      <button class="cliente-imagem" type="button" onclick="abrirImagemCliente(this)" aria-label="Ampliar foto do cliente 5">
+        <img src="./Midia/Clientes/Clientes%20(5).jpeg" alt="Arte de cliente 5" loading="lazy">
+      </button>
+      <button class="cliente-imagem" type="button" onclick="abrirImagemCliente(this)" aria-label="Ampliar foto do cliente 6">
+        <img src="./Midia/Clientes/Clientes%20(6).jpeg" alt="Arte de cliente 6" loading="lazy">
+      </button>
+      <button class="cliente-imagem" type="button" onclick="abrirImagemCliente(this)" aria-label="Ampliar foto do cliente 7">
+        <img src="./Midia/Clientes/Clientes%20(7).jpeg" alt="Arte de cliente 7" loading="lazy">
+      </button>
+    </div>
+  </section>
+
+  <dialog class="cliente-lightbox" id="clienteLightbox" aria-label="Imagem ampliada">
+    <img id="clienteLightboxImagem" alt="">
+  </dialog>
+
+  <section class="contato" id="contato">
+    <div class="contato-texto">
+      <h2>Quer ver a arte da sua carta preferida aqui?</h2>
+      <p>Deixe seu pedido e a gente coloca no site.</p>
+      <form id="pedidoForm" onsubmit="enviarPedido(event)">
+        <label for="nomePedido">Seu nome</label>
+        <input id="nomePedido" name="nome" type="text" autocomplete="name" placeholder="Ex.: Rafael" required>
+        <label for="emailPedido">Seu email</label>
+        <input id="emailPedido" name="email" type="email" autocomplete="email" placeholder="Ex.: nome@email.com" required>
+        <label for="telefonePedido">Seu telefone</label>
+        <input id="telefonePedido" name="telefone" type="tel" autocomplete="tel" placeholder="Ex.: (11) 99999-9999" required>
+        <label for="cartaPedido">Carta + número</label>
+        <input id="cartaPedido" name="carta" type="text" placeholder="Ex.: Mew ex 152/125" required>
+        <button class="enviar" type="submit">Enviar pedido</button>
+        <p id="msgPedido" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="contato-img">
+      <img src="./Midia/Email.jpg" alt="Ilustração de um Dragonite voando">
+    </div>
+  </section>
+
+  <a class="pedir" href="https://wa.me/5585996669678?text=Ol%C3%A1%2C%20quero%20encomendar%20a%20arte%20de%20uma%20carta.%20Posso%20te%20mandar%20a%20carta%20por%20aqui%20para%20ver%20o%20modelo%20e%20sobre%20o%20prazo%20de%20entrega%3F" target="_blank" aria-label="Peça a arte da sua carta">
+    <span class="balao">Peça a arte da sua carta</span>
+    <span class="botao"><img src="./Midia/Whatsapp Icon.png" alt=""></span>
+  </a>
+
+  <aside id="painel" hidden>
+    <div class="topo">
+      <h2 id="tituloPainel"></h2>
+      <button class="fechar" onclick="fecharPainel()" aria-label="Fechar">✕</button>
+    </div>
+    <div id="conteudo"></div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

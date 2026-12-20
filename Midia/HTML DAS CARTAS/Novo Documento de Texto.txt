@@ -1,0 +1,38 @@
+   <div class="carta" data-id="2" data-grupo="reinadodelta">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="imagens/carta2.jpg" alt="Carta">
+        <img class="extra" src="imagens/arte2.jpg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>NOME DA CARTA - 000/000</h3>
+      <p class="colecao">Reinado Delta</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="4" data-grupo="caosascendente">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="imagens/carta4.jpg" alt="Carta">
+        <img class="extra" src="imagens/arte4.jpg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>NOME DA CARTA - 000/000</h3>
+      <p class="colecao">Caos Ascendente</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
+
+    <div class="carta" data-id="6" data-grupo="variadas">
+      <div class="moldura" onclick="this.classList.toggle('virada')">
+        <img src="imagens/carta6.jpg" alt="Carta">
+        <img class="extra" src="imagens/arte6.jpg" alt="Arte estendida" onerror="this.remove()">
+        <div class="umbreon"></div>
+      </div>
+      <button class="coracao" onclick="favoritarCarta(this)" aria-label="Favoritar">♥</button>
+      <h3>NOME DA CARTA - 000/000</h3>
+      <p class="colecao">Variadas</p>
+      <p class="valor">R$ 10,00</p>
+      <button class="comprar" onclick="adicionarCarta(this)">Adicionar</button>
+    </div>
