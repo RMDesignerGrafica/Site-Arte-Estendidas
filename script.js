@@ -432,13 +432,28 @@ async function enviarPedido(event) {
   }
 }
 
-function abrirImagemCliente(botao) {
-  var imagem = botao.querySelector("img");
+var molduraAmpliada = null;
+
+function abrirImagemAmpliada(imagem, moldura) {
   var lightbox = document.getElementById("clienteLightbox");
   var imagemAmpliada = document.getElementById("clienteLightboxImagem");
   imagemAmpliada.src = imagem.src;
   imagemAmpliada.alt = imagem.alt;
+  molduraAmpliada = moldura || null;
   lightbox.showModal();
+}
+
+function abrirImagemCliente(botao) {
+  abrirImagemAmpliada(botao.querySelector("img"));
+}
+
+function alternarArteCarta(moldura) {
+  var arteEstendida = moldura.querySelector(".extra");
+  if (arteEstendida && !moldura.classList.contains("virada")) {
+    moldura.classList.add("virada");
+    return;
+  }
+  abrirImagemAmpliada(arteEstendida || moldura.querySelector("img:not(.extra)"), moldura);
 }
 
 var lightboxClientes = document.getElementById("clienteLightbox");
@@ -448,6 +463,10 @@ lightboxClientes.addEventListener("click", function (event) {
   }
 });
 lightboxClientes.addEventListener("close", function () {
+  if (molduraAmpliada) {
+    molduraAmpliada.classList.remove("virada");
+    molduraAmpliada = null;
+  }
   document.getElementById("clienteLightboxImagem").removeAttribute("src");
 });
 document.addEventListener("keydown", function (event) {
